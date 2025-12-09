@@ -445,10 +445,10 @@ static ngx_int_t ngx_ziti_init_process(ngx_cycle_t *cycle){
             return NGX_ERROR;
         }
 
-        block->ztx = Ziti_load_context((char*)block->identity_file.data);
+        int err = Ziti_load_context(&block->ztx, (char*)block->identity_file.data);
 
-        if(block->ztx == NULL){
-            ngx_ziti_emerg(cycle->log, "for block %s could not load identity file %s (resolved to %s)", block->name.data, block->identity_file.data, identity_file_full_path.data);
+        if(err != ZITI_OK){
+            ngx_ziti_emerg(cycle->log, "for block %s could not load identity file %s (resolved to %s) (error code %i)", block->name.data, block->identity_file.data, identity_file_full_path.data, err);
             return NGX_ERROR;
         }
 

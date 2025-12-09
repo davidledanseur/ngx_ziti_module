@@ -25,7 +25,7 @@ typedef struct {
     ngx_array_t* upstreams; //array of ngx_str_t upstream targets, corresponds to `services`
 
     u_int num_services;
-    ziti_context ztx; //ziti context, maps to 1 `ziti` block
+    ziti_handle_t ztx; //ziti context, maps to 1 `ziti` block
 } ngx_ziti_block_conf_t;
 
 typedef struct {
